@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login Portal Siswa E-Learning SMK PGRI 20 Jakarta.">
+    <title>Login Siswa - SMK PGRI 20 Jakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4">
+
+    <!-- FLOATING WHATSAPP HELP -->
+    <a href="https://wa.me/6281932197023" target="_blank" title="Bantuan Reset Password Siswa via WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-xl flex items-center justify-center text-2xl transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- MAIN CARD -->
+    <div class="max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200 grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- PANEL KIRI: BRANDING & INFORMASI LMS SISWA -->
+        <div class="lg:col-span-5 bg-blue-950 text-white p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-amber-400/15 blur-2xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-blue-500/20 blur-2xl"></div>
+
+            <div class="relative z-10">
+                <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold text-blue-300 hover:text-amber-400 transition mb-8">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Beranda Sekolah
+                </a>
+
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-blue-900 font-bold text-xl shadow-md overflow-hidden">
+                        <img src="logo.jpg" alt="Logo SMK PGRI 20" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\'></i>';" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-white leading-tight">SMK PGRI 20</span>
+                        <span class="block text-xs font-semibold text-amber-400 tracking-wider uppercase">Jakarta</span>
+                    </div>
+                </div>
+
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-800/80 text-blue-200 border border-blue-700 text-[11px] font-bold uppercase tracking-wider mb-3">
+                    E-Learning & Akademik
+                </span>
+                <h1 class="text-2xl md:text-3xl font-extrabold leading-snug mb-3">
+                    Ruang Belajar <span class="text-amber-400">Peserta Didik</span>
+                </h1>
+                <p class="text-sm text-blue-200 leading-relaxed mb-8">
+                    Masuk menggunakan NIS dan kata sandi untuk mengakses materi ajar, mengunggah berkas tugas praktikum/LKPD, serta memantau presensi dan rekap nilai.
+                </p>
+
+                <ul class="space-y-3 text-xs text-blue-100">
+                    <li class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 text-amber-400 flex items-center justify-center shrink-0">
+                            <i class="fas fa-book-open"></i>
+                        </span>
+                        <span>Unduh Modul Kurikulum Merdeka & Jobsheet</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i class="fas fa-file-upload"></i>
+                        </span>
+                        <span>Kirim File Tugas & Laporan LKPD Langsung</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 text-sky-400 flex items-center justify-center shrink-0">
+                            <i class="fas fa-chart-bar"></i>
+                        </span>
+                        <span>Pantau Nilai UH, UTS, UAS & Kehadiran Kelas</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="relative z-10 pt-8 mt-8 border-t border-white/10 text-xs text-blue-300 flex items-center justify-between">
+                <span>Tahun Ajaran 2026/2027</span>
+                <a href="login_guru.html" class="text-amber-400 hover:underline font-bold">Portal Guru &rarr;</a>
+            </div>
+        </div>
+
+        <!-- PANEL KANAN: FORMULIR LOGIN SISWA -->
+        <div class="lg:col-span-7 p-8 md:p-12 flex flex-col justify-center">
+            <div class="max-w-md w-full mx-auto">
+                <div class="mb-7">
+                    <span class="text-xs font-bold text-blue-700 uppercase tracking-wider">Autentikasi Siswa</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Login Dashboard Siswa</h2>
+                    <p class="text-sm text-slate-500 mt-1">Silakan masukkan Nomor Induk Siswa (NIS) dan kata sandi Anda.</p>
+                </div>
+
+                <form onsubmit="handleStudentLogin(event)" class="space-y-5">
+                    <div>
+                        <label for="nis" class="block text-xs font-bold text-slate-700 uppercase mb-2">NIS (Nomor Induk Siswa)</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                                <i class="fas fa-id-card"></i>
+                            </span>
+                            <input 
+                                type="text" 
+                                id="nis" 
+                                name="nis" 
+                                required 
+                                value="202610045"
+                                placeholder="Contoh: 202610045" 
+                                class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-medium focus:bg-white focus:outline-none focus:border-blue-800 focus:ring-2 focus:ring-blue-800/15 transition"
+                            >
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="password" class="block text-xs font-bold text-slate-700 uppercase">Kata Sandi</label>
+                            <a href="https://wa.me/6281932197023?text=Halo%20Admin,%20saya%20siswa%20SMK%20PGRI%2020%20ingin%20reset%20password%20E-Learning." target="_blank" class="text-xs font-semibold text-blue-700 hover:text-amber-600 transition">
+                                Lupa kata sandi?
+                            </a>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                required 
+                                value="siswa123"
+                                placeholder="Masukkan kata sandi" 
+                                class="w-full pl-11 pr-12 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-medium focus:bg-white focus:outline-none focus:border-blue-800 focus:ring-2 focus:ring-blue-800/15 transition"
+                            >
+                            <button type="button" onclick="togglePassword('password', 'eyeIcon')" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 focus:outline-none">
+                                <i id="eyeIcon" class="far fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs">
+                        <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer">
+                            <input type="checkbox" name="remember" checked class="rounded border-slate-300 text-blue-800 focus:ring-blue-800">
+                            <span>Ingat sesi login di perangkat ini</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-6 bg-blue-800 hover:bg-blue-900 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-900/20 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-sign-in-alt"></i> Masuk ke Portal Murid
+                    </button>
+                </form>
+
+                <!-- Tautan Cepat Tanpa Login -->
+                <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                    <span>Akses cepat bahan ajar:</span>
+                    <div class="flex gap-3 font-bold text-blue-800">
+                        <a href="pages/pembelajaran.html" class="hover:text-amber-600 transition">Portal Pembelajaran</a>
+                        <span>•</span>
+                        <a href="pages/moduldanmateri.html" class="hover:text-amber-600 transition">Modul & Materi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const nis = document.getElementById('nis').value.trim();
+            if (nis) {
+                localStorage.setItem('smkpgri20_nis', nis);
+                window.location.href = 'portal_murid.html';
+            }
+        }
+    </script>
+</body>
+</html>

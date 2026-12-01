@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Murid & Dashboard Akademik Siswa SMK PGRI 20 Jakarta.">
+    <title>Portal Murid - SMK PGRI 20 Jakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .tab-panel { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+    <!-- FLOATING WHATSAPP HELP -->
+    <a href="https://wa.me/6281932197023" target="_blank" title="Hubungi Wali Kelas / Admin via WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-xl flex items-center justify-center text-3xl transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- TOP NAVBAR DASHBOARD MURID -->
+    <header class="bg-blue-950 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Identitas Portal -->
+                <div class="flex items-center space-x-3">
+                    <a href="index.html" class="w-11 h-11 bg-white rounded-xl flex items-center justify-center text-blue-950 font-bold text-xl shadow-md overflow-hidden">
+                        <img src="logo.jpg" alt="Logo SMK PGRI 20" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\'></i>';" class="w-full h-full object-cover">
+                    </a>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-base md:text-lg font-extrabold text-white leading-tight">Portal Murid</span>
+                            <span class="hidden sm:inline-block px-2 py-0.5 bg-amber-400 text-blue-950 text-[10px] font-extrabold rounded uppercase">SMK PGRI 20</span>
+                        </div>
+                        <span class="block text-xs text-blue-300">Sistem Informasi Akademik & E-Learning</span>
+                    </div>
+                </div>
+
+                <!-- Navigasi Cepat & Logout -->
+                <div class="flex items-center gap-3 md:gap-5">
+                    <a href="pages/moduldanmateri.html" class="hidden md:inline-flex items-center gap-2 text-xs font-bold text-blue-200 hover:text-amber-400 transition">
+                        <i class="fas fa-book-open"></i> Bank Modul & Materi
+                    </a>
+                    <div class="hidden sm:flex items-center gap-2.5 bg-white/10 px-3.5 py-2 rounded-xl border border-white/10">
+                        <div class="w-8 h-8 rounded-full bg-amber-400 text-blue-950 font-extrabold text-xs flex items-center justify-center">
+                            AP
+                        </div>
+                        <div class="text-left leading-tight">
+                            <p class="text-xs font-bold text-white">Ahmad Pratama</p>
+                            <p id="headerNis" class="text-[11px] text-amber-300 font-semibold">NIS: 202610045 • 11 TKJ A</p>
+                        </div>
+                    </div>
+                    <a href="login_siswa.html" onclick="localStorage.removeItem('smkpgri20_nis')" class="px-3.5 py-2 bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white border border-red-400/30 text-xs font-bold rounded-xl transition flex items-center gap-1.5">
+                        <i class="fas fa-sign-out-alt"></i> <span class="hidden sm:inline">Keluar</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER PROFIL MURID -->
+    <section class="bg-gradient-to-r from-blue-900 to-blue-800 text-white pt-8 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <span class="inline-block py-1 px-3 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold mb-2">
+                        Status Siswa: Aktif • Tahun Ajaran 2026/2027
+                    </span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold">Selamat Datang, Ahmad Pratama!</h1>
+                    <p class="text-sm text-blue-200 mt-1">
+                        Kompetensi Keahlian: <strong>Teknik Komputer dan Jaringan (11 TKJ A)</strong> • Wali Kelas: Bpk. Karuniawan, S.Kom
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <a href="pages/pembelajaran.html" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold rounded-xl border border-white/20 transition flex items-center gap-2">
+                        <i class="fas fa-laptop-code"></i> Ruang E-Learning
+                    </a>
+                    <button onclick="switchTab('tugas')" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-blue-950 text-xs font-extrabold rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i class="fas fa-cloud-upload-alt"></i> Unggah Tugas Baru
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTEN UTAMA DASHBOARD -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 pb-16">
+        
+        <!-- 4 KARTU STATISTIK AKADEMIK -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Persentase Kehadiran</p>
+                    <p class="text-2xl font-extrabold text-slate-900">96,5%</p>
+                    <p class="text-[11px] text-emerald-600 font-bold">Hadir 55 / 57 Pertemuan</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Tugas & LKPD Selesai</p>
+                    <p class="text-2xl font-extrabold text-slate-900">11 / 12</p>
+                    <p class="text-[11px] text-amber-600 font-bold">1 Tugas Menunggu Unggahan</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Rata-Rata Nilai Sementara</p>
+                    <p class="text-2xl font-extrabold text-slate-900">86,4</p>
+                    <p class="text-[11px] text-blue-700 font-bold">Predikat: Sangat Baik (A)</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Modul Ajar Diunduh</p>
+                    <p class="text-2xl font-extrabold text-slate-900">9 Modul</p>
+                    <p class="text-[11px] text-slate-500 font-semibold">Kurikulum Merdeka Fase F</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB NAVIGASI MENU MURID -->
+        <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200 mb-8 flex flex-wrap gap-2">
+            <button onclick="switchTab('ringkasan')" id="tab-btn-ringkasan" class="murid-tab-btn px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold bg-blue-800 text-white shadow transition flex items-center gap-2">
+                <i class="fas fa-home"></i> Ringkasan & Jadwal
+            </button>
+            <button onclick="switchTab('tugas')" id="tab-btn-tugas" class="murid-tab-btn px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+                <i class="fas fa-file-upload"></i> Tugas & Unggah File
+            </button>
+            <button onclick="switchTab('nilai')" id="tab-btn-nilai" class="murid-tab-btn px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+                <i class="fas fa-chart-line"></i> Rekap Nilai (UH / UTS / UAS)
+            </button>
+            <button onclick="switchTab('presensi')" id="tab-btn-presensi" class="murid-tab-btn px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+                <i class="fas fa-calendar-check"></i> Riwayat Kehadiran
+            </button>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: RINGKASAN, JADWAL HARI INI & PENGUMUMAN            -->
+        <!-- ========================================================= -->
+        <div id="panel-ringkasan" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Jadwal Pelajaran Hari Ini -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-blue-700 uppercase tracking-wider">Agenda Belajar</span>
+                        <h2 class="text-xl font-extrabold text-slate-900">Jadwal Pelajaran Hari Ini</h2>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-50 text-blue-800 text-xs font-bold rounded-lg">Kelas 11 TKJ A</span>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3.5">
+                            <div class="px-3 py-2 rounded-xl bg-blue-800 text-white text-center shrink-0">
+                                <span class="block text-xs font-extrabold">07:00</span>
+                                <span class="block text-[10px] text-blue-200">09:30</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm">Administrasi Infrastruktur Jaringan (AIJ)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Pengampu: Bpk. Karuniawan, S.Kom • Lab Komputer TKJ 1</p>
+                            </div>
+                        </div>
+                        <span class="w-fit px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Praktik Lab</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3.5">
+                            <div class="px-3 py-2 rounded-xl bg-blue-800 text-white text-center shrink-0">
+                                <span class="block text-xs font-extrabold">10:00</span>
+                                <span class="block text-[10px] text-blue-200">12:00</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm">Administrasi Sistem Jaringan (Linux Server)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Pengampu: Bpk. Karuniawan, S.Kom • Server Farm Room</p>
+                            </div>
+                        </div>
+                        <span class="w-fit px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-[11px] font-bold">Konfigurasi</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3.5">
+                            <div class="px-3 py-2 rounded-xl bg-slate-700 text-white text-center shrink-0">
+                                <span class="block text-xs font-extrabold">13:00</span>
+                                <span class="block text-[10px] text-slate-300">15:00</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm">Keamanan Jaringan & Firewall Dasar</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Pengampu: Guru Informatika / TKJ • Ruang Teori 04</p>
+                            </div>
+                        </div>
+                        <span class="w-fit px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Evaluasi UH</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pengumuman & Tugas Mendesak -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                    <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Perhatian Siswa</span>
+                    <h2 class="text-xl font-extrabold text-slate-900 mb-4">Tugas Belum Dikumpulkan</h2>
+                    
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 mb-4">
+                        <div class="flex justify-between items-start mb-1">
+                            <span class="text-xs font-extrabold text-amber-900">LKPD 04: Topologi VLAN & Routing Static</span>
+                            <span class="px-2 py-0.5 bg-red-100 text-red-700 text-[10px] font-bold rounded">Tenggat Besok</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">Unggah berkas konfigurasi (.PKT / .PDF laporan) langsung melalui tab Tugas.</p>
+                        <button onclick="switchTab('tugas')" class="w-full py-2.5 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-xl transition">
+                            Unggah Berkas Sekarang &rarr;
+                        </button>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100">
+                        <h3 class="text-sm font-bold text-slate-900 mb-3">Informasi Akademik</h3>
+                        <ul class="space-y-2.5 text-xs text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-bullhorn text-blue-700 mt-0.5"></i>
+                                <span>Persiapan Uji Kompetensi Keahlian (UKK) & Sertifikasi BNSP dimulai bulan depan.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-file-alt text-emerald-600 mt-0.5"></i>
+                                <span>Modul ajar terbaru semester ini sudah tersedia di <a href="pages/moduldanmateri.html" class="text-blue-700 font-bold underline">Bank Modul & Materi</a>.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: TUGAS & PENGUMPULAN BERKAS (FILE UPLOAD)           -->
+        <!-- ========================================================= -->
+        <div id="panel-tugas" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Form Unggah Berkas Tugas -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                <span class="text-xs font-bold text-blue-700 uppercase tracking-wider">Kirim Tugas Mandiri</span>
+                <h2 class="text-xl font-extrabold text-slate-900 mt-1 mb-2">Unggah Berkas Tugas / LKPD</h2>
+                <p class="text-xs text-slate-500 mb-5">
+                    Pengumpulan wajib menggunakan unggahan file langsung (<strong>.PDF, .DOCX, .ZIP, .PKT, .JPG/.PNG</strong>), bukan tautan eksternal.
+                </p>
+
+                <form onsubmit="submitStudentTask(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Pilih Mata Pelajaran</label>
+                        <select id="taskMapel" required class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold focus:bg-white focus:outline-none focus:border-blue-800">
+                            <option value="Administrasi Infrastruktur Jaringan (TKJ)">Administrasi Infrastruktur Jaringan (TKJ)</option>
+                            <option value="Administrasi Sistem Jaringan (Linux)">Administrasi Sistem Jaringan (Linux)</option>
+                            <option value="Informatika & Keamanan Siber">Informatika & Keamanan Siber</option>
+                            <option value="Teknologi Layanan Jaringan">Teknologi Layanan Jaringan</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Judul Tugas / Kode LKPD</label>
+                        <input type="text" id="taskTitle" required placeholder="Contoh: LKPD 04 - Topologi VLAN & Routing" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-800">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Pilih Berkas Tugas (Maks. 15 MB)</label>
+                        <label for="studentFileInput" class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-blue-300 hover:border-blue-600 rounded-2xl bg-slate-50 hover:bg-blue-50/40 cursor-pointer transition p-4 text-center">
+                            <i class="fas fa-cloud-upload-alt text-2xl text-blue-800 mb-2"></i>
+                            <p id="studentFileLabel" class="text-xs font-bold text-slate-700">Klik untuk memilih file dari perangkat</p>
+                            <p class="text-[11px] text-slate-400 mt-1">PDF, DOCX, ZIP, PKT, JPG, PNG</p>
+                            <input id="studentFileInput" type="file" accept=".pdf,.doc,.docx,.zip,.rar,.pkt,.jpg,.jpeg,.png" required onchange="previewFileLabel(this)" class="hidden">
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 bg-blue-800 hover:bg-blue-900 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fas fa-paper-plane"></i> Kirim Berkas Tugas
+                    </button>
+                </form>
+            </div>
+
+            <!-- Riwayat Tugas yang Telah Dikumpulkan -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Arsip Pengiriman</span>
+                        <h2 class="text-xl font-extrabold text-slate-900">Status Tugas Saya</h2>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900 text-white uppercase">
+                                <th class="py-3 px-4 rounded-tl-xl">Tugas / LKPD</th>
+                                <th class="py-3 px-4">Berkas Terunggah</th>
+                                <th class="py-3 px-4">Status</th>
+                                <th class="py-3 px-4 rounded-tr-xl text-right">Nilai</th>
+                            </tr>
+                        </thead>
+                        <tbody id="submittedTaskList" class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4">
+                                    <p class="font-bold text-slate-900">LKPD 03: Subnetting VLSM & CIDR</p>
+                                    <p class="text-slate-500 text-[11px]">Administrasi Infrastruktur Jaringan</p>
+                                </td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-blue-800">
+                                    <i class="far fa-file-pdf text-red-500 mr-1"></i> 11TKJA_Ahmad_LKPD03.pdf
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">Sudah Dinilai</span>
+                                </td>
+                                <td class="py-3.5 px-4 text-right font-extrabold text-slate-900 text-sm">90</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4">
+                                    <p class="font-bold text-slate-900">Praktik Instalasi Debian Server CLI</p>
+                                    <p class="text-slate-500 text-[11px]">Administrasi Sistem Jaringan</p>
+                                </td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-blue-800">
+                                    <i class="far fa-file-archive text-amber-600 mr-1"></i> Laporan_Debian_Ahmad.zip
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">Sudah Dinilai</span>
+                                </td>
+                                <td class="py-3.5 px-4 text-right font-extrabold text-slate-900 text-sm">88</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4">
+                                    <p class="font-bold text-slate-900">Analisis Serangan Phishing & Firewall</p>
+                                    <p class="text-slate-500 text-[11px]">Keamanan Jaringan</p>
+                                </td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-blue-800">
+                                    <i class="far fa-file-pdf text-red-500 mr-1"></i> Tugas_Firewall_Ahmad.pdf
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-[11px]">Menunggu Koreksi</span>
+                                </td>
+                                <td class="py-3.5 px-4 text-right font-bold text-slate-400">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: REKAP NILAI AKADEMIK (UH, UTS, UAS)                -->
+        <!-- ========================================================= -->
+        <div id="panel-nilai" class="tab-panel hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-bold text-blue-700 uppercase tracking-wider">Transkrip Hasil Belajar</span>
+                    <h2 class="text-xl font-extrabold text-slate-900">Rekapitulasi Nilai Semester Ganjil 2026/2027</h2>
+                </div>
+                <span class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+                    KKTP / KKM Sekolah: 75
+                </span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs md:text-sm">
+                    <thead>
+                        <tr class="bg-slate-900 text-white text-xs uppercase">
+                            <th class="py-3.5 px-4 rounded-tl-xl">Mata Pelajaran</th>
+                            <th class="py-3.5 px-4 text-center">Rata-rata UH</th>
+                            <th class="py-3.5 px-4 text-center">UTS / STS</th>
+                            <th class="py-3.5 px-4 text-center">UAS / SAS</th>
+                            <th class="py-3.5 px-4 text-center">Nilai Akhir</th>
+                            <th class="py-3.5 px-4 rounded-tr-xl text-center">Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-4 px-4 font-bold text-slate-900">Administrasi Infrastruktur Jaringan (AIJ)</td>
+                            <td class="py-4 px-4 text-center">88</td>
+                            <td class="py-4 px-4 text-center">86</td>
+                            <td class="py-4 px-4 text-center">90</td>
+                            <td class="py-4 px-4 text-center font-extrabold text-blue-800">88,0</td>
+                            <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Tuntas</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-4 px-4 font-bold text-slate-900">Administrasi Sistem Jaringan (ASJ)</td>
+                            <td class="py-4 px-4 text-center">85</td>
+                            <td class="py-4 px-4 text-center">84</td>
+                            <td class="py-4 px-4 text-center">87</td>
+                            <td class="py-4 px-4 text-center font-extrabold text-blue-800">85,3</td>
+                            <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Tuntas</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-4 px-4 font-bold text-slate-900">Teknologi Layanan Jaringan (TLJ)</td>
+                            <td class="py-4 px-4 text-center">86</td>
+                            <td class="py-4 px-4 text-center">85</td>
+                            <td class="py-4 px-4 text-center">88</td>
+                            <td class="py-4 px-4 text-center font-extrabold text-blue-800">86,3</td>
+                            <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Tuntas</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-4 px-4 font-bold text-slate-900">Produk Kreatif & Kewirausahaan</td>
+                            <td class="py-4 px-4 text-center">87</td>
+                            <td class="py-4 px-4 text-center">85</td>
+                            <td class="py-4 px-4 text-center">86</td>
+                            <td class="py-4 px-4 text-center font-extrabold text-blue-800">86,0</td>
+                            <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Tuntas</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: RIWAYAT KEHADIRAN / PRESENSI                       -->
+        <!-- ========================================================= -->
+        <div id="panel-presensi" class="tab-panel hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+            <div class="mb-6">
+                <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Rekapitulasi Kehadiran</span>
+                <h2 class="text-xl font-extrabold text-slate-900">Catatan Presensi Kelas 11 TKJ A</h2>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                    <p class="text-2xl font-extrabold text-emerald-800">55</p>
+                    <p class="text-xs font-bold text-emerald-700 mt-1">Hadir</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+                    <p class="text-2xl font-extrabold text-blue-800">1</p>
+                    <p class="text-xs font-bold text-blue-700 mt-1">Izin</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+                    <p class="text-2xl font-extrabold text-amber-800">1</p>
+                    <p class="text-xs font-bold text-amber-700 mt-1">Sakit</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-center">
+                    <p class="text-2xl font-extrabold text-red-800">0</p>
+                    <p class="text-xs font-bold text-red-700 mt-1">Alpa</p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 uppercase">
+                            <th class="py-3 px-4">Tanggal</th>
+                            <th class="py-3 px-4">Mata Pelajaran</th>
+                            <th class="py-3 px-4">Jam Masuk</th>
+                            <th class="py-3 px-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="py-3 px-4 font-semibold">01 Des 2026</td>
+                            <td class="py-3 px-4 font-bold text-slate-900">Administrasi Infrastruktur Jaringan</td>
+                            <td class="py-3 px-4">06:55 WIB</td>
+                            <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Hadir</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-semibold">30 Nov 2026</td>
+                            <td class="py-3 px-4 font-bold text-slate-900">Administrasi Sistem Jaringan</td>
+                            <td class="py-3 px-4">06:58 WIB</td>
+                            <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Hadir</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-semibold">27 Nov 2026</td>
+                            <td class="py-3 px-4 font-bold text-slate-900">Teknologi Layanan Jaringan</td>
+                            <td class="py-3 px-4">-</td>
+                            <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Sakit (Surat Dokter)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs">
+        <p>&copy; 2026 SMK PGRI 20 Jakarta • Portal Murid & Sistem Informasi Akademik</p>
+    </footer>
+
+    <script>
+        // Tampilkan NIS dari simulasi login jika tersedia
+        const savedNis = localStorage.getItem('smkpgri20_nis');
+        if (savedNis) {
+            document.getElementById('headerNis').innerText = `NIS: ${savedNis} • 11 TKJ A`;
+        }
+
+        // Navigasi Tab Portal Murid
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.murid-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-800', 'text-white', 'shadow');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            document.getElementById('panel-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-btn-' + tabName);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            activeBtn.classList.add('bg-blue-800', 'text-white', 'shadow');
+        }
+
+        // Preview Nama File Upload Tugas
+        function previewFileLabel(input) {
+            const label = document.getElementById('studentFileLabel');
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                label.innerHTML = `<span class="text-emerald-700"><i class="fas fa-check-circle mr-1"></i> ${file.name} (${sizeMB} MB)</span>`;
+            }
+        }
+
+        // Simulasi Pengiriman File Tugas Baru ke Tabel Status Tugas
+        function submitStudentTask(e) {
+            e.preventDefault();
+            const mapel = document.getElementById('taskMapel').value;
+            const title = document.getElementById('taskTitle').value;
+            const fileInput = document.getElementById('studentFileInput');
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : 'berkas_tugas.pdf';
+
+            const tbody = document.getElementById('submittedTaskList');
+            const newRow = `
+                <tr class="bg-emerald-50/40">
+                    <td class="py-3.5 px-4">
+                        <p class="font-bold text-slate-900">${title}</p>
+                        <p class="text-slate-500 text-[11px]">${mapel}</p>
+                    </td>
+                    <td class="py-3.5 px-4 font-mono text-[11px] text-blue-800">
+                        <i class="fas fa-file-alt text-blue-600 mr-1"></i> ${fileName}
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-[11px]">Baru Terkirim</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right font-bold text-slate-400">-</td>
+                </tr>
+            `;
+            tbody.insertAdjacentHTML('afterbegin', newRow);
+            e.target.reset();
+            document.getElementById('studentFileLabel').innerText = 'Klik untuk memilih file dari perangkat';
+            alert('Berkas tugas berhasil diunggah ke sistem!');
+        }
+    </script>
+</body>
+</html>

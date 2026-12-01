@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Guru & Administrator Sistem Akademik SMK PGRI 20 Jakarta.">
+    <title>Portal Guru & Admin - SMK PGRI 20 Jakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .tab-panel { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+    <!-- TOP NAVBAR DASHBOARD GURU -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Identitas Portal -->
+                <div class="flex items-center space-x-3">
+                    <a href="index.html" class="w-11 h-11 bg-white rounded-xl flex items-center justify-center text-blue-950 font-bold text-xl shadow-md overflow-hidden">
+                        <img src="logo.jpg" alt="Logo SMK PGRI 20" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\'></i>';" class="w-full h-full object-cover">
+                    </a>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-base md:text-lg font-extrabold text-white leading-tight">Portal Guru</span>
+                            <span id="roleBadge" class="px-2 py-0.5 bg-amber-400 text-blue-950 text-[10px] font-extrabold rounded uppercase">Guru</span>
+                        </div>
+                        <span class="block text-xs text-slate-400">Sistem Manajemen Akademik • SMK PGRI 20 Jakarta</span>
+                    </div>
+                </div>
+
+                <!-- Profil Guru & Logout -->
+                <div class="flex items-center gap-3 md:gap-5">
+                    <a href="pages/moduldanmateri.html" class="hidden md:inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-amber-400 transition">
+                        <i class="fas fa-folder-open"></i> Repositori Materi
+                    </a>
+                    <div class="hidden sm:flex items-center gap-2.5 bg-white/10 px-3.5 py-2 rounded-xl border border-white/10">
+                        <div class="w-8 h-8 rounded-full bg-blue-700 text-white font-extrabold text-xs flex items-center justify-center">
+                            FH
+                        </div>
+                        <div class="text-left leading-tight">
+                            <p id="teacherNameDisplay" class="text-xs font-bold text-white">Fathi Hariz, S.Kom</p>
+                            <p class="text-[11px] text-amber-300 font-semibold">Guru Informatika & TKJ</p>
+                        </div>
+                    </div>
+                    <a href="login.html" onclick="localStorage.removeItem('smkpgri20_guru_user'); localStorage.removeItem('smkpgri20_guru_role');" class="px-3.5 py-2 bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white border border-red-400/30 text-xs font-bold rounded-xl transition flex items-center gap-1.5">
+                        <i class="fas fa-sign-out-alt"></i> <span class="hidden sm:inline">Keluar</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER HEADER GURU -->
+    <section class="bg-gradient-to-r from-blue-950 via-blue-900 to-slate-900 text-white pt-8 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold mb-2">
+                        Semester Ganjil • Tahun Ajaran 2026/2027
+                    </span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold">Dashboard Pengajaran & Evaluasi</h1>
+                    <p class="text-sm text-blue-200 mt-1">
+                        Kelola presensi harian kelas, periksa berkas tugas siswa, input nilai UH/UTS/UAS, dan publikasikan modul ajar.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="switchGuruTab('modul')" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold rounded-xl border border-white/20 transition flex items-center gap-2">
+                        <i class="fas fa-plus-circle"></i> Unggah Modul Baru
+                    </button>
+                    <button onclick="switchGuruTab('nilai')" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-blue-950 text-xs font-extrabold rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i class="fas fa-edit"></i> Input Nilai Kelas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 pb-16">
+        
+        <!-- 4 KARTU RINGKASAN MENGAJAR -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Rombel Diampu</p>
+                    <p class="text-2xl font-extrabold text-slate-900">8 Kelas</p>
+                    <p class="text-[11px] text-blue-700 font-bold">10 OA–OC, 10 OP 2–4, 11 TKJ A</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Tugas Perlu Dikoreksi</p>
+                    <p id="pendingTaskCount" class="text-2xl font-extrabold text-slate-900">3 Berkas</p>
+                    <p class="text-[11px] text-amber-600 font-bold">Unggahan File Langsung Siswa</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Presensi Hari Ini</p>
+                    <p class="text-2xl font-extrabold text-slate-900">97,2%</p>
+                    <p class="text-[11px] text-emerald-600 font-bold">Terekam di Jurnal Mengajar</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Modul & LKPD Aktif</p>
+                    <p id="activeModuleCount" class="text-2xl font-extrabold text-slate-900">14 Modul</p>
+                    <p class="text-[11px] text-slate-500 font-semibold">Informatika & TKJ</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB NAVIGASI MENU GURU -->
+        <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200 mb-8 flex flex-wrap gap-2">
+            <button onclick="switchGuruTab('presensi')" id="gtab-btn-presensi" class="guru-tab-btn px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold bg-blue-800 text-white shadow transition flex items-center gap-2">
+                <i class="fas fa-user-check"></i> Presensi & Jurnal Kelas
+            </button>
+            <button onclick="switchGuruTab('koreksi')" id="gtab-btn-koreksi" class="guru-tab-btn px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+                <i class="fas fa-folder-open"></i> Koreksi File Tugas
+            </button>
+            <button onclick="switchGuruTab('nilai')" id="gtab-btn-nilai" class="guru-tab-btn px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+                <i class="fas fa-calculator"></i> Input Nilai (UH / UTS / UAS)
+            </button>
+            <button onclick="switchGuruTab('modul')" id="gtab-btn-modul" class="guru-tab-btn px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+                <i class="fas fa-cloud-upload-alt"></i> Kelola Modul & LKPD
+            </button>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: PRESENSI HARIAN & JURNAL MENGAJAR                  -->
+        <!-- ========================================================= -->
+        <div id="gpanel-presensi" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-blue-700 uppercase tracking-wider">Kehadiran Peserta Didik</span>
+                        <h2 class="text-xl font-extrabold text-slate-900">Input Presensi Kelas</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="presensiKelas" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-800">
+                            <option value="11 TKJ A">11 TKJ A</option>
+                            <option value="10 OA">10 OA</option>
+                            <option value="10 OB">10 OB</option>
+                            <option value="10 OP 3">10 OP 3</option>
+                            <option value="X Listrik B">X Listrik B</option>
+                        </select>
+                        <button type="button" onclick="markAllPresent()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+                            Hadir Semua
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900 text-white uppercase">
+                                <th class="py-3 px-4 rounded-tl-xl">NIS</th>
+                                <th class="py-3 px-4">Nama Siswa</th>
+                                <th class="py-3 px-4 text-center rounded-tr-xl">Status Kehadiran</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-mono font-semibold text-slate-600">202610045</td>
+                                <td class="py-3.5 px-4 font-bold text-slate-900">Ahmad Pratama</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <div class="inline-flex gap-1.5">
+                                        <label class="cursor-pointer"><input type="radio" name="att_1" value="H" checked class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-emerald-600 peer-checked:text-white font-bold">Hadir</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_1" value="I" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-blue-600 peer-checked:text-white font-bold">Izin</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_1" value="S" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-amber-500 peer-checked:text-white font-bold">Sakit</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_1" value="A" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-red-600 peer-checked:text-white font-bold">Alpa</span></label>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-mono font-semibold text-slate-600">202610046</td>
+                                <td class="py-3.5 px-4 font-bold text-slate-900">Bagas Saputra</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <div class="inline-flex gap-1.5">
+                                        <label class="cursor-pointer"><input type="radio" name="att_2" value="H" checked class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-emerald-600 peer-checked:text-white font-bold">Hadir</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_2" value="I" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-blue-600 peer-checked:text-white font-bold">Izin</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_2" value="S" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-amber-500 peer-checked:text-white font-bold">Sakit</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_2" value="A" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-red-600 peer-checked:text-white font-bold">Alpa</span></label>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-mono font-semibold text-slate-600">202610047</td>
+                                <td class="py-3.5 px-4 font-bold text-slate-900">Citra Dewi Lestari</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <div class="inline-flex gap-1.5">
+                                        <label class="cursor-pointer"><input type="radio" name="att_3" value="H" checked class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-emerald-600 peer-checked:text-white font-bold">Hadir</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_3" value="I" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-blue-600 peer-checked:text-white font-bold">Izin</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_3" value="S" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-amber-500 peer-checked:text-white font-bold">Sakit</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_3" value="A" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-red-600 peer-checked:text-white font-bold">Alpa</span></label>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-mono font-semibold text-slate-600">202610048</td>
+                                <td class="py-3.5 px-4 font-bold text-slate-900">Dimas Prasetyo</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <div class="inline-flex gap-1.5">
+                                        <label class="cursor-pointer"><input type="radio" name="att_4" value="H" checked class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-emerald-600 peer-checked:text-white font-bold">Hadir</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_4" value="I" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-blue-600 peer-checked:text-white font-bold">Izin</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_4" value="S" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-amber-500 peer-checked:text-white font-bold">Sakit</span></label>
+                                        <label class="cursor-pointer"><input type="radio" name="att_4" value="A" class="peer hidden"><span class="px-2.5 py-1 rounded-lg border border-slate-200 peer-checked:bg-red-600 peer-checked:text-white font-bold">Alpa</span></label>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Jurnal KBM Harian -->
+            <div class="lg:col-span-4 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Administrasi Guru</span>
+                <h2 class="text-xl font-extrabold text-slate-900 mt-1 mb-4">Jurnal Mengajar Hari Ini</h2>
+
+                <form onsubmit="saveAttendanceJournal(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Mata Pelajaran</label>
+                        <select class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold focus:outline-none focus:border-blue-800">
+                            <option>Administrasi Infrastruktur Jaringan (TKJ)</option>
+                            <option>Informatika (Fase E)</option>
+                            <option>Keamanan Jaringan Dasar</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Pertemuan Ke-</label>
+                        <input type="number" value="14" min="1" max="36" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold focus:outline-none focus:border-blue-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Pokok Bahasan / Kegiatan Praktik</label>
+                        <textarea rows="3" required placeholder="Contoh: Praktikum konfigurasi VLAN ID 10 & 20 serta pengujian ping antar-client." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs focus:outline-none focus:border-blue-800"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 bg-blue-800 hover:bg-blue-900 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fas fa-save"></i> Simpan Presensi & Jurnal
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: KOREKSI FILE TUGAS SISWA                           -->
+        <!-- ========================================================= -->
+        <div id="gpanel-koreksi" class="tab-panel hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Penilaian Berkas Siswa</span>
+                    <h2 class="text-xl font-extrabold text-slate-900">Daftar Unggahan Tugas & Laporan LKPD</h2>
+                    <p class="text-xs text-slate-500 mt-1">Unduh berkas hasil unggahan langsung dari siswa, lalu masukkan skor penilaian.</p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-900 text-white uppercase">
+                            <th class="py-3.5 px-4 rounded-tl-xl">Siswa & Kelas</th>
+                            <th class="py-3.5 px-4">Judul Tugas / LKPD</th>
+                            <th class="py-3.5 px-4">Berkas Terunggah</th>
+                            <th class="py-3.5 px-4">Status</th>
+                            <th class="py-3.5 px-4 text-right rounded-tr-xl">Input Nilai</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-4 px-4">
+                                <p class="font-bold text-slate-900">Ahmad Pratama</p>
+                                <p class="text-[11px] text-slate-500">11 TKJ A • NIS: 202610045</p>
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-slate-800">Analisis Serangan Phishing & Firewall</td>
+                            <td class="py-4 px-4">
+                                <button onclick="alert('Mengunduh berkas: Tugas_Firewall_Ahmad.pdf')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 font-mono text-[11px] font-bold transition">
+                                    <i class="fas fa-download"></i> Tugas_Firewall_Ahmad.pdf
+                                </button>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span id="status-task-1" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]">Belum Dinilai</span>
+                            </td>
+                            <td class="py-4 px-4 text-right">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <input type="number" id="score-task-1" min="0" max="100" placeholder="0-100" class="w-16 px-2.5 py-1.5 rounded-lg border border-slate-300 text-center font-bold">
+                                    <button onclick="gradeTask(1)" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition">Simpan</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-4 px-4">
+                                <p class="font-bold text-slate-900">Bagas Saputra</p>
+                                <p class="text-[11px] text-slate-500">11 TKJ A • NIS: 202610046</p>
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-slate-800">LKPD 04: Topologi VLAN & Routing Static</td>
+                            <td class="py-4 px-4">
+                                <button onclick="alert('Mengunduh berkas: 11TKJA_Bagas_VLAN.pkt')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 font-mono text-[11px] font-bold transition">
+                                    <i class="fas fa-download"></i> 11TKJA_Bagas_VLAN.pkt
+                                </button>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span id="status-task-2" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]">Belum Dinilai</span>
+                            </td>
+                            <td class="py-4 px-4 text-right">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <input type="number" id="score-task-2" min="0" max="100" placeholder="0-100" class="w-16 px-2.5 py-1.5 rounded-lg border border-slate-300 text-center font-bold">
+                                    <button onclick="gradeTask(2)" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition">Simpan</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-4 px-4">
+                                <p class="font-bold text-slate-900">Citra Dewi Lestari</p>
+                                <p class="text-[11px] text-slate-500">10 OA • NIS: 202610112</p>
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-slate-800">LKPD 01: Berpikir Komputasional & Flowchart</td>
+                            <td class="py-4 px-4">
+                                <button onclick="alert('Mengunduh berkas: 10OA_Citra_Flowchart.pdf')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 font-mono text-[11px] font-bold transition">
+                                    <i class="fas fa-download"></i> 10OA_Citra_Flowchart.pdf
+                                </button>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span id="status-task-3" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">Sudah Dinilai</span>
+                            </td>
+                            <td class="py-4 px-4 text-right">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <input type="number" id="score-task-3" value="92" min="0" max="100" class="w-16 px-2.5 py-1.5 rounded-lg border border-slate-300 text-center font-bold">
+                                    <button onclick="gradeTask(3)" class="px-3 py-1.5 bg-blue-800 hover:bg-blue-900 text-white font-bold rounded-lg transition">Ubah</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: INPUT NILAI AKADEMIK (UH, UTS, UAS)                -->
+        <!-- ========================================================= -->
+        <div id="gpanel-nilai" class="tab-panel hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-bold text-blue-700 uppercase tracking-wider">Penilaian Kurikulum Merdeka</span>
+                    <h2 class="text-xl font-extrabold text-slate-900">Input Nilai UH, UTS & UAS</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <select class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-700">
+                        <option>Rombel: 11 TKJ A</option>
+                        <option>Rombel: 10 OA</option>
+                        <option>Rombel: 10 OB</option>
+                        <option>Rombel: 10 OP 3</option>
+                    </select>
+                    <button onclick="alert('Seluruh perubahan nilai berhasil disimpan ke database akademik!')" class="px-4 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-xl shadow transition">
+                        <i class="fas fa-save mr-1"></i> Simpan Semua Nilai
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-900 text-white uppercase">
+                            <th class="py-3.5 px-4 rounded-tl-xl">NIS</th>
+                            <th class="py-3.5 px-4">Nama Peserta Didik</th>
+                            <th class="py-3.5 px-4 text-center">Nilai UH</th>
+                            <th class="py-3.5 px-4 text-center">Nilai UTS</th>
+                            <th class="py-3.5 px-4 text-center">Nilai UAS</th>
+                            <th class="py-3.5 px-4 text-center">Rata-Rata</th>
+                            <th class="py-3.5 px-4 text-center rounded-tr-xl">Status (KKM 75)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="grade-row hover:bg-slate-50">
+                            <td class="py-3.5 px-4 font-mono text-slate-600">202610045</td>
+                            <td class="py-3.5 px-4 font-bold text-slate-900">Ahmad Pratama</td>
+                            <td class="py-3.5 px-4 text-center"><input type="number" value="88" min="0" max="100" oninput="recalcGrade(this)" class="uh-input w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold"></td>
+                            <td class="py-3.5 px-4 text-center"><input type="number" value="86" min="0" max="100" oninput="recalcGrade(this)" class="uts-input w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold"></td>
+                            <td class="py-3.5 px-4 text-center"><input type="number" value="90" min="0" max="100" oninput="recalcGrade(this)" class="uas-input w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold"></td>
+                            <td class="avg-cell py-3.5 px-4 text-center font-extrabold text-blue-800 text-sm">88.0</td>
+                            <td class="status-cell py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Tuntas</span></td>
+                        </tr>
+                        <tr class="grade-row hover:bg-slate-50">
+                            <td class="py-3.5 px-4 font-mono text-slate-600">202610046</td>
+                            <td class="py-3.5 px-4 font-bold text-slate-900">Bagas Saputra</td>
+                            <td class="py-3.5 px-4 text-center"><input type="number" value="82" min="0" max="100" oninput="recalcGrade(this)" class="uh-input w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold"></td>
+                            <td class="py-3.5 px-4 text-center"><input type="number" value="80" min="0" max="100" oninput="recalcGrade(this)" class="uts-input w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold"></td>
+                            <td class="py-3.5 px-4 text-center"><input type="number" value="84" min="0" max="100" oninput="recalcGrade(this)" class="uas-input w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold"></td>
+                            <td class="avg-cell py-3.5 px-4 text-center font-extrabold text-blue-800 text-sm">82.0</td>
+                            <td class="status-cell py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Tuntas</span></td>
+                        </tr>
+                        <tr class="grade-row hover:bg-slate-50">
+                            <td class="py-3.5 px-4 font-mono text-slate-600">202610047</td>
+                            <td class="py-3.5 px-4 font-bold text-slate-900">Citra Dewi Lestari</td>
+                            <td class="py-3.5 px-4 text-center"><input type="number" value="92" min="0" max="100" oninput="recalcGrade(this)" class="uh-input w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold"></td>
+                            <td class="py-3.5 px-4 text-center"><input type="number" value="90" min="0" max="100" oninput="recalcGrade(this)" class="uts-input w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold"></td>
+                            <td class="py-3.5 px-4 text-center"><input type="number" value="94" min="0" max="100" oninput="recalcGrade(this)" class="uas-input w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-bold"></td>
+                            <td class="avg-cell py-3.5 px-4 text-center font-extrabold text-blue-800 text-sm">92.0</td>
+                            <td class="status-cell py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Tuntas</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: KELOLA & UNGGAH MODUL AJAR / LKPD                  -->
+        <!-- ========================================================= -->
+        <div id="gpanel-modul" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                <span class="text-xs font-bold text-blue-700 uppercase tracking-wider">Publikasi Bahan Ajar</span>
+                <h2 class="text-xl font-extrabold text-slate-900 mt-1 mb-4">Unggah Modul / LKPD Baru</h2>
+
+                <form onsubmit="publishNewModule(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Judul Modul / Bab</label>
+                        <input type="text" id="modTitle" required placeholder="Contoh: Bab 2 - Teknologi Informasi & Komunikasi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium focus:outline-none focus:border-blue-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Bidang / Kelas Target</label>
+                        <select id="modTarget" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold focus:outline-none focus:border-blue-800">
+                            <option value="Informatika • Kelas X">Informatika • Kelas X (Fase E)</option>
+                            <option value="TKJ • Kelas XI">TKJ • Kelas XI (Fase F)</option>
+                            <option value="TKR • Kelas XI-XII">TKR • Kelas XI-XII</option>
+                            <option value="TITL • Kelas XI-XII">TITL • Kelas XI-XII</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Berkas Modul (.PDF / .ZIP)</label>
+                        <input type="file" id="modFile" accept=".pdf,.zip,.docx" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-800 hover:file:bg-blue-100">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 bg-blue-800 hover:bg-blue-900 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fas fa-cloud-upload-alt"></i> Terbitkan ke Portal Siswa
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Arsip Guru</span>
+                <h2 class="text-xl font-extrabold text-slate-900 mt-1 mb-5">Daftar Bahan Ajar Terbit</h2>
+
+                <div id="publishedModuleList" class="space-y-3 text-xs">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">Informatika • Kelas X</span>
+                            <h3 class="font-bold text-slate-900 text-sm mt-1">Bab 1: Berpikir Komputasional & Algoritma Flowchart</h3>
+                            <p class="text-slate-500 text-[11px]">File: INF-X-01_Berpikir_Komputasional.pdf</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Aktif</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[10px]">TKJ • Kelas XI</span>
+                            <h3 class="font-bold text-slate-900 text-sm mt-1">Jobsheet VLAN, Trunking & Inter-VLAN Routing</h3>
+                            <p class="text-slate-500 text-[11px]">File: TKJ-XI-01_VLAN_Routing.zip</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Aktif</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs">
+        <p>&copy; 2026 SMK PGRI 20 Jakarta • Portal Guru & Sistem Informasi Akademik</p>
+    </footer>
+
+    <script>
+        // Muat data sesi simulasi dari login.html jika ada
+        const savedUser = localStorage.getItem('smkpgri20_guru_user');
+        const savedRole = localStorage.getItem('smkpgri20_guru_role');
+        if (savedUser) {
+            document.getElementById('teacherNameDisplay').innerText = savedUser;
+        }
+        if (savedRole) {
+            document.getElementById('roleBadge').innerText = savedRole;
+        }
+
+        // Navigasi Tab
+        function switchGuruTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.guru-tab-btn').forEach(b => {
+                b.classList.remove('bg-blue-800', 'text-white', 'shadow');
+                b.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            document.getElementById('gpanel-' + tabName).classList.remove('hidden');
+            const active = document.getElementById('gtab-btn-' + tabName);
+            active.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            active.classList.add('bg-blue-800', 'text-white', 'shadow');
+        }
+
+        // Presensi: Tandai Semua Hadir
+        function markAllPresent() {
+            document.querySelectorAll('input[type="radio"][value="H"]').forEach(r => r.checked = true);
+        }
+
+        function saveAttendanceJournal(e) {
+            e.preventDefault();
+            const kelas = document.getElementById('presensiKelas').value;
+            alert(`Presensi kelas ${kelas} dan jurnal mengajar berhasil disimpan!`);
+        }
+
+        // Koreksi Tugas Siswa
+        function gradeTask(id) {
+            const val = document.getElementById('score-task-' + id).value;
+            if (val === '' || val < 0 || val > 100) {
+                alert('Masukkan nilai valid antara 0 hingga 100.');
+                return;
+            }
+            const badge = document.getElementById('status-task-' + id);
+            badge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]';
+            badge.innerText = `Dinilai (${val})`;
+            alert(`Nilai ${val} berhasil disimpan untuk berkas tugas siswa!`);
+        }
+
+        // Kalkulasi Rata-Rata Nilai Otomatis
+        function recalcGrade(input) {
+            const row = input.closest('.grade-row');
+            const uh = parseFloat(row.querySelector('.uh-input').value) || 0;
+            const uts = parseFloat(row.querySelector('.uts-input').value) || 0;
+            const uas = parseFloat(row.querySelector('.uas-input').value) || 0;
+            const avg = ((uh + uts + uas) / 3).toFixed(1);
+
+            row.querySelector('.avg-cell').innerText = avg;
+            const statusCell = row.querySelector('.status-cell');
+            if (avg >= 75) {
+                statusCell.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Tuntas</span>';
+            } else {
+                statusCell.innerHTML = '<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 font-bold">Remedial</span>';
+            }
+        }
+
+        // Publikasi Modul Baru
+        function publishNewModule(e) {
+            e.preventDefault();
+            const title = document.getElementById('modTitle').value;
+            const target = document.getElementById('modTarget').value;
+            const fileInput = document.getElementById('modFile');
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : 'Modul_Baru.pdf';
+
+            const list = document.getElementById('publishedModuleList');
+            const newItem = `
+                <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-200 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">${target}</span>
+                        <h3 class="font-bold text-slate-900 text-sm mt-1">${title}</h3>
+                        <p class="text-slate-500 text-[11px]">File: ${fileName}</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Baru Terbit</span>
+                </div>
+            `;
+            list.insertAdjacentHTML('afterbegin', newItem);
+            e.target.reset();
+            alert('Modul ajar berhasil diterbitkan ke halaman siswa!');
+        }
+    </script>
+</body>
+</html>
