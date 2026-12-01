@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Repositori Modul Ajar, Buku Teks, dan LKPD Digital SMK PGRI 20 Jakarta.">
+    <title>Modul & Materi Pembelajaran - SMK PGRI 20 Jakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/6281932197023" target="_blank" title="Hubungi Admin Akademik via WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-xl flex items-center justify-center text-3xl transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- NAVBAR (Konsisten dengan index.html) -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Nama Sekolah -->
+                <a href="../index.html" class="flex items-center space-x-3">
+                    <div class="w-11 h-11 bg-blue-800 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md overflow-hidden">
+                        <img src="../logo.jpg" alt="Logo SMK PGRI 20" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\'></i>';" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-blue-950 leading-tight">SMK PGRI 20</span>
+                        <span class="block text-xs font-semibold text-amber-600 tracking-wider uppercase">Jakarta</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 font-semibold text-sm text-slate-600">
+                    <a href="../index.html#tentang" class="hover:text-blue-700 transition">Tentang</a>
+                    
+                    <div class="relative group py-6">
+                        <a href="../index.html#akademik" class="text-blue-800 font-bold transition flex items-center gap-1">
+                            Akademik <i class="fas fa-chevron-down text-xs"></i>
+                        </a>
+                        <div class="absolute left-0 mt-4 w-56 bg-white rounded-xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
+                            <a href="../index.html#akademik" class="block px-4 py-3 text-sm hover:bg-blue-50 hover:text-blue-700 border-b border-slate-50">Kurikulum Merdeka</a>
+                            <a href="pembelajaran.html" class="block px-4 py-3 text-sm hover:bg-blue-50 hover:text-blue-700 border-b border-slate-50">Portal Pembelajaran</a>
+                            <a href="moduldanmateri.html" class="block px-4 py-3 text-sm bg-blue-50 text-blue-800 font-bold border-b border-slate-50">Modul & Materi</a>
+                            <a href="artikel1.html" class="block px-4 py-3 text-sm hover:bg-blue-50 hover:text-blue-700">Berita & Wawasan</a>
+                        </div>
+                    </div>
+
+                    <a href="../index.html#program" class="hover:text-blue-700 transition">Program</a>
+                    <a href="../index.html#alumni" class="hover:text-blue-700 transition">Alumni</a>
+                    <a href="../index.html#kontak" class="hover:text-blue-700 transition">Kontak</a>
+                </nav>
+
+                <!-- Tombol Portal Login -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="../login_siswa.php" class="px-4 py-2 text-sm font-semibold text-blue-800 border border-blue-800 rounded-lg hover:bg-blue-50 transition">
+                        Login Siswa
+                    </a>
+                    <a href="../login.php" class="px-4 py-2 text-sm font-semibold text-white bg-blue-800 rounded-lg hover:bg-blue-900 shadow-sm transition">
+                        Portal Guru
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-700 focus:outline-none p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="../index.html" class="block py-2 font-semibold text-slate-700">Beranda</a>
+            <a href="pembelajaran.html" class="block py-2 font-semibold text-slate-700">Portal Pembelajaran</a>
+            <a href="moduldanmateri.html" class="block py-2 font-bold text-blue-800">Modul & Materi</a>
+            <a href="artikel1.html" class="block py-2 font-semibold text-slate-700">Berita & Wawasan</a>
+            <a href="../index.html#program" class="block py-2 font-semibold text-slate-700">Program & Fasilitas</a>
+            <a href="../index.html#alumni" class="block py-2 font-semibold text-slate-700">Alumni</a>
+            <a href="../index.html#kontak" class="block py-2 font-semibold text-slate-700">Kontak</a>
+            <div class="pt-3 flex gap-2">
+                <a href="../login_siswa.php" class="flex-1 text-center py-2 text-sm font-semibold text-blue-800 border border-blue-800 rounded-lg">Login Siswa</a>
+                <a href="../login.php" class="flex-1 text-center py-2 text-sm font-semibold text-white bg-blue-800 rounded-lg">Portal Guru</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO REPOSITORI MODUL & MATERI -->
+    <section class="relative bg-blue-950 text-white py-14 md:py-18 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 right-1/4 w-80 h-80 rounded-full bg-amber-400 blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-blue-400 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center space-x-2 text-xs font-semibold text-blue-300 mb-4">
+                <a href="../index.html" class="hover:text-amber-400 transition">Beranda</a>
+                <span>/</span>
+                <a href="pembelajaran.html" class="hover:text-amber-400 transition">Portal Pembelajaran</a>
+                <span>/</span>
+                <span class="text-amber-400">Modul & Materi</span>
+            </nav>
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                <div class="max-w-2xl">
+                    <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold uppercase tracking-wider mb-3">
+                        Perpustakaan Bahan Ajar Digital
+                    </span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+                        Bank Modul & <span class="text-amber-400">Materi Kejuruan</span>
+                    </h1>
+                    <p class="text-slate-200 text-base leading-relaxed">
+                        Unduh buku teks kurikulum merdeka, jobsheet praktikum bengkel, topologi simulasi jaringan, serta Lembar Kerja Peserta Didik (LKPD) resmi SMK PGRI 20 Jakarta.
+                    </p>
+                </div>
+
+                <!-- Tombol Aksi Cepat -->
+                <div class="flex flex-wrap gap-3 shrink-0">
+                    <a href="pembelajaran.html#upload-tugas" class="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-blue-950 font-bold text-sm rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i class="fas fa-cloud-upload-alt"></i> Kumpulkan Tugas
+                    </a>
+                    <a href="../login.php" class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm rounded-xl transition flex items-center gap-2">
+                        <i class="fas fa-plus-circle"></i> Unggah Modul (Guru)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PANEL FILTER & PENCARIAN TERPADU -->
+    <section class="bg-white border-b border-slate-200 sticky top-20 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <!-- Input Pencarian -->
+                <div class="md:col-span-5 relative">
+                    <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="searchMateri" 
+                        onkeyup="applyFilters()"
+                        placeholder="Cari judul bab, kode modul, atau topik..." 
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:border-blue-800"
+                    >
+                </div>
+
+                <!-- Filter Kompetensi Keahlian -->
+                <div class="md:col-span-4">
+                    <select id="filterJurusan" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:bg-white focus:outline-none focus:border-blue-800">
+                        <option value="all">Semua Bidang / Jurusan</option>
+                        <option value="informatika">Informatika (Umum / Fase E)</option>
+                        <option value="tkj">Teknik Komputer & Jaringan (TKJ)</option>
+                        <option value="tkr">Teknik Kendaraan Ringan (TKR)</option>
+                        <option value="titl">Teknik Instalasi Tenaga Listrik (TITL)</option>
+                    </select>
+                </div>
+
+                <!-- Filter Tingkat Kelas / Fase -->
+                <div class="md:col-span-3">
+                    <select id="filterFase" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:bg-white focus:outline-none focus:border-blue-800">
+                        <option value="all">Semua Tingkat Kelas</option>
+                        <option value="fase-e">Kelas X (Fase E)</option>
+                        <option value="fase-f">Kelas XI & XII (Fase F)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BUKU AJAR & SILABUS UTAMA (HIGHLIGHT) -->
+    <section class="py-14 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <span class="text-blue-700 font-bold text-xs uppercase tracking-wider">Kurikulum Merdeka</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Buku Ajar & Modul Seri Utama</h2>
+                </div>
+                <span id="counterLabel" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600">
+                    Menampilkan Semua Materi
+                </span>
+            </div>
+
+            <!-- Grid Buku / Modul Seri -->
+            <div id="bookGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Seri 1: Buku Teks Informatika Kelas X -->
+                <div class="materi-item fade-in bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between" data-jurusan="informatika" data-fase="fase-e">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-blue-900 to-blue-700 p-5 text-white flex flex-col justify-between relative overflow-hidden">
+                            <i class="fas fa-code absolute -right-4 -bottom-4 text-7xl text-white/10"></i>
+                            <span class="w-fit px-2.5 py-1 bg-amber-400 text-blue-950 text-[11px] font-extrabold rounded-md uppercase">Buku Teks • Kelas X</span>
+                            <h3 class="font-extrabold text-base leading-snug relative z-10">Informatika SMK Fase E (Lengkap Bab 1–4)</h3>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                Mencakup Bab 1 Berpikir Komputasional, Bab 2 Teknologi Informasi & Komunikasi (TIK), Bab 3 Sistem Komputer, dan Bab 4 Keamanan Jaringan Dasar.
+                            </p>
+                            <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500">
+                                <span><i class="fas fa-book-reader text-blue-700 mr-1"></i> 4 Bab Utama</span>
+                                <span>•</span>
+                                <span><i class="far fa-file-pdf text-red-500 mr-1"></i> PDF (8.2 MB)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex gap-2">
+                        <button onclick="openDetail('Buku Teks Informatika SMK Kelas X (Fase E)', 'Informatika • Kelas 10 OA, OB, OC, OP 2–4, X Listrik B', ['Bab 1: Berpikir Komputasional (Dekomposisi, Pola, Abstraksi, Algoritma)', 'Bab 2: Teknologi Informasi dan Komunikasi (Integrasi Aplikasi Perkantoran & Cloud)', 'Bab 3: Sistem Komputer & Perangkat Keras (Arsitektur CPU, Memori, I/O)', 'Bab 4: Jaringan Komputer & Keamanan Siber Dasar'])" class="flex-1 py-2 text-xs font-bold text-blue-800 bg-blue-100 hover:bg-blue-200 rounded-lg transition">
+                            Daftar Isi
+                        </button>
+                        <a href="#tabel-dokumen" class="px-3.5 py-2 text-xs font-bold text-white bg-blue-800 hover:bg-blue-900 rounded-lg transition">
+                            <i class="fas fa-arrow-down"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Seri 2: Modul TKJ -->
+                <div class="materi-item fade-in bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between" data-jurusan="tkj" data-fase="fase-f">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-purple-900 to-indigo-800 p-5 text-white flex flex-col justify-between relative overflow-hidden">
+                            <i class="fas fa-network-wired absolute -right-4 -bottom-4 text-7xl text-white/10"></i>
+                            <span class="w-fit px-2.5 py-1 bg-purple-200 text-purple-950 text-[11px] font-extrabold rounded-md uppercase">Kompetensi TKJ</span>
+                            <h3 class="font-extrabold text-base leading-snug relative z-10">Administrasi Infrastruktur Jaringan & Server</h3>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                Panduan konfigurasi MikroTik RouterOS, manajemen VLAN, routing dinamis OSPF, firewall, serta administrasi server Linux Debian.
+                            </p>
+                            <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500">
+                                <span><i class="fas fa-user-tie text-purple-700 mr-1"></i> Bpk. Karuniawan, S.Kom</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex gap-2">
+                        <button onclick="openDetail('Administrasi Infrastruktur Jaringan & Server', 'Teknik Komputer & Jaringan (Fase F)', ['Modul 1: Manajemen VLAN & Inter-VLAN Routing', 'Modul 2: Konfigurasi NAT, Firewall & Bandwidth Management (Simple Queue)', 'Modul 3: Instalasi & Konfigurasi DNS, Web Server, dan DHCP di Linux', 'Modul 4: Penyambungan Kabel Fiber Optik (Fusion Splicer)'])" class="flex-1 py-2 text-xs font-bold text-purple-800 bg-purple-100 hover:bg-purple-200 rounded-lg transition">
+                            Daftar Isi
+                        </button>
+                        <a href="#tabel-dokumen" class="px-3.5 py-2 text-xs font-bold text-white bg-blue-800 hover:bg-blue-900 rounded-lg transition">
+                            <i class="fas fa-arrow-down"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Seri 3: Modul TKR -->
+                <div class="materi-item fade-in bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between" data-jurusan="tkr" data-fase="fase-f">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-red-900 to-rose-700 p-5 text-white flex flex-col justify-between relative overflow-hidden">
+                            <i class="fas fa-car-battery absolute -right-4 -bottom-4 text-7xl text-white/10"></i>
+                            <span class="w-fit px-2.5 py-1 bg-red-200 text-red-950 text-[11px] font-extrabold rounded-md uppercase">Kompetensi TKR</span>
+                            <h3 class="font-extrabold text-base leading-snug relative z-10">Pemeliharaan Mesin, Sasis & Kelistrikan Otomotif</h3>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                Standar operasional tune-up mesin EFI, pembacaan scanner OBD-II, sistem transmisi manual/otomatis, serta sistem kelistrikan bodi.
+                            </p>
+                            <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500">
+                                <span><i class="fas fa-user-tie text-red-700 mr-1"></i> Bpk. Priyadi, M.Pd.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex gap-2">
+                        <button onclick="openDetail('Pemeliharaan Mesin, Sasis & Kelistrikan Otomotif', 'Teknik Kendaraan Ringan (Fase F)', ['Modul 1: Tune-Up Mesin Konvensional & Sistem Injeksi (EFI)', 'Modul 2: Pemeriksaan Sistem Rem ABS, Kemudi & Suspensi', 'Modul 3: Overhaul Transmisi Manual & Pemeliharaan Gardan', 'Modul 4: Diagnostik Kelistrikan Bodi & Sistem Pengisian'])" class="flex-1 py-2 text-xs font-bold text-red-800 bg-red-100 hover:bg-red-200 rounded-lg transition">
+                            Daftar Isi
+                        </button>
+                        <a href="#tabel-dokumen" class="px-3.5 py-2 text-xs font-bold text-white bg-blue-800 hover:bg-blue-900 rounded-lg transition">
+                            <i class="fas fa-arrow-down"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Seri 4: Modul TITL -->
+                <div class="materi-item fade-in bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between" data-jurusan="titl" data-fase="fase-f">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-emerald-900 to-teal-700 p-5 text-white flex flex-col justify-between relative overflow-hidden">
+                            <i class="fas fa-bolt absolute -right-4 -bottom-4 text-7xl text-white/10"></i>
+                            <span class="w-fit px-2.5 py-1 bg-emerald-200 text-emerald-950 text-[11px] font-extrabold rounded-md uppercase">Kompetensi TITL</span>
+                            <h3 class="font-extrabold text-base leading-snug relative z-10">Instalasi Tenaga Listrik, Panel Kontrol & PLC</h3>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                Perancangan instalasi penerangan gedung bertingkat sesuai PUIL, perakitan panel kendali motor 3 fasa, dan pemrograman PLC dasar.
+                            </p>
+                            <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500">
+                                <span><i class="fas fa-user-tie text-emerald-700 mr-1"></i> Bpk. Alfan Fuadi, S.Pd</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex gap-2">
+                        <button onclick="openDetail('Instalasi Tenaga Listrik, Panel Kontrol & PLC', 'Teknik Instalasi Tenaga Listrik (Fase F)', ['Modul 1: Penerapan K3 Kelistrikan & Standar PUIL', 'Modul 2: Instalasi Penerangan 1 Fasa & Sistem Pembumian (Grounding)', 'Modul 3: Perakitan Panel Kendali Motor 3 Fasa (DOL & Star-Delta)', 'Modul 4: Dasar Pemrograman PLC untuk Otomasi Industri'])" class="flex-1 py-2 text-xs font-bold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 rounded-lg transition">
+                            Daftar Isi
+                        </button>
+                        <a href="#tabel-dokumen" class="px-3.5 py-2 text-xs font-bold text-white bg-blue-800 hover:bg-blue-900 rounded-lg transition">
+                            <i class="fas fa-arrow-down"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TABEL REPOSITORI BERKAS MODUL, JOBSHEET & LKPD -->
+    <section id="tabel-dokumen" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <span class="text-blue-700 font-bold text-xs uppercase tracking-wider">Arsip Dokumen Pembelajaran</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">
+                    Daftar Unduhan Modul, Jobsheet & LKPD
+                </h2>
+                <p class="text-sm text-slate-600 mt-1">
+                    Klik tombol <strong>Unduh</strong> untuk menyimpan berkas ke perangkat Anda untuk dipelajari secara luring (offline).
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-4 px-5 font-bold">Kode</th>
+                                <th class="py-4 px-5 font-bold">Judul Dokumen / Bahan Ajar</th>
+                                <th class="py-4 px-5 font-bold">Jurusan / Kelas</th>
+                                <th class="py-4 px-5 font-bold">Jenis & Ukuran</th>
+                                <th class="py-4 px-5 font-bold text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="docTableBody" class="divide-y divide-slate-100 text-sm">
+                            
+                            <!-- Baris 1 -->
+                            <tr class="materi-row hover:bg-blue-50/40 transition" data-jurusan="informatika" data-fase="fase-e">
+                                <td class="py-4 px-5 font-mono text-xs font-bold text-blue-800">INF-X-01</td>
+                                <td class="py-4 px-5">
+                                    <p class="font-bold text-slate-900">Bab 1: Berpikir Komputasional & Algoritma Flowchart</p>
+                                    <p class="text-xs text-slate-500">Buku Ajar & Latihan Studi Kasus Logika</p>
+                                </td>
+                                <td class="py-4 px-5">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Informatika • Kelas X</span>
+                                </td>
+                                <td class="py-4 px-5 text-xs font-semibold text-slate-600">
+                                    <i class="far fa-file-pdf text-red-500 mr-1"></i> PDF • 2.4 MB
+                                </td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="../files/INF-X-01_Berpikir_Komputasional.pdf" download class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-lg transition">
+                                        <i class="fas fa-download"></i> Unduh
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <!-- Baris 2 -->
+                            <tr class="materi-row hover:bg-blue-50/40 transition" data-jurusan="informatika" data-fase="fase-e">
+                                <td class="py-4 px-5 font-mono text-xs font-bold text-blue-800">INF-X-02</td>
+                                <td class="py-4 px-5">
+                                    <p class="font-bold text-slate-900">Bab 2: Teknologi Informasi & Komunikasi (Integrasi Dokumen)</p>
+                                    <p class="text-xs text-slate-500">Modul Praktik Pengolah Kata, Angka & Presentasi</p>
+                                </td>
+                                <td class="py-4 px-5">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Informatika • Kelas X</span>
+                                </td>
+                                <td class="py-4 px-5 text-xs font-semibold text-slate-600">
+                                    <i class="far fa-file-pdf text-red-500 mr-1"></i> PDF • 3.1 MB
+                                </td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="../files/INF-X-02_TIK.pdf" download class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-lg transition">
+                                        <i class="fas fa-download"></i> Unduh
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <!-- Baris 3 -->
+                            <tr class="materi-row hover:bg-blue-50/40 transition" data-jurusan="informatika" data-fase="fase-e">
+                                <td class="py-4 px-5 font-mono text-xs font-bold text-blue-800">INF-X-03</td>
+                                <td class="py-4 px-5">
+                                    <p class="font-bold text-slate-900">Bab 3 & 4: Sistem Perangkat Keras & Keamanan Jaringan Dasar</p>
+                                    <p class="text-xs text-slate-500">Modul & LKPD Mitigasi Phishing dan Keamanan Akun</p>
+                                </td>
+                                <td class="py-4 px-5">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Informatika • Kelas X</span>
+                                </td>
+                                <td class="py-4 px-5 text-xs font-semibold text-slate-600">
+                                    <i class="far fa-file-pdf text-red-500 mr-1"></i> PDF • 2.9 MB
+                                </td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="../files/INF-X-03_Hardware_Security.pdf" download class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-lg transition">
+                                        <i class="fas fa-download"></i> Unduh
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <!-- Baris 4: TKJ -->
+                            <tr class="materi-row hover:bg-blue-50/40 transition" data-jurusan="tkj" data-fase="fase-f">
+                                <td class="py-4 px-5 font-mono text-xs font-bold text-purple-800">TKJ-XI-01</td>
+                                <td class="py-4 px-5">
+                                    <p class="font-bold text-slate-900">Jobsheet VLAN, Trunking & Inter-VLAN Routing (Cisco & MikroTik)</p>
+                                    <p class="text-xs text-slate-500">Pengampu: Bpk. Karuniawan, S.Kom • Termasuk File Topologi .PKT</p>
+                                </td>
+                                <td class="py-4 px-5">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">TKJ • Kelas XI</span>
+                                </td>
+                                <td class="py-4 px-5 text-xs font-semibold text-slate-600">
+                                    <i class="far fa-file-archive text-amber-600 mr-1"></i> ZIP • 4.5 MB
+                                </td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="../files/TKJ-XI-01_VLAN_Routing.zip" download class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-lg transition">
+                                        <i class="fas fa-download"></i> Unduh
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <!-- Baris 5: TKR -->
+                            <tr class="materi-row hover:bg-blue-50/40 transition" data-jurusan="tkr" data-fase="fase-f">
+                                <td class="py-4 px-5 font-mono text-xs font-bold text-red-800">TKR-XI-01</td>
+                                <td class="py-4 px-5">
+                                    <p class="font-bold text-slate-900">Jobsheet Pemeriksaan Sensor EFI & Pembacaan Scanner OBD-II</p>
+                                    <p class="text-xs text-slate-500">Pengampu: Bpk. Priyadi, M.Pd. • Lembar Kerja Praktik Bengkel</p>
+                                </td>
+                                <td class="py-4 px-5">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">TKR • Kelas XI-XII</span>
+                                </td>
+                                <td class="py-4 px-5 text-xs font-semibold text-slate-600">
+                                    <i class="far fa-file-pdf text-red-500 mr-1"></i> PDF • 3.8 MB
+                                </td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="../files/TKR-XI-01_Diagnostik_EFI.pdf" download class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-lg transition">
+                                        <i class="fas fa-download"></i> Unduh
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <!-- Baris 6: TITL -->
+                            <tr class="materi-row hover:bg-blue-50/40 transition" data-jurusan="titl" data-fase="fase-f">
+                                <td class="py-4 px-5 font-mono text-xs font-bold text-emerald-800">TITL-XI-01</td>
+                                <td class="py-4 px-5">
+                                    <p class="font-bold text-slate-900">Jobsheet Panel Kendali Motor 3 Fasa (Star-Delta) & SOP K3</p>
+                                    <p class="text-xs text-slate-500">Pengampu: Bpk. Alfan Fuadi, S.Pd • Diagram Pengawatan & Komponen</p>
+                                </td>
+                                <td class="py-4 px-5">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">TITL • Kelas XI-XII</span>
+                                </td>
+                                <td class="py-4 px-5 text-xs font-semibold text-slate-600">
+                                    <i class="far fa-file-pdf text-red-500 mr-1"></i> PDF • 2.7 MB
+                                </td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="../files/TITL-XI-01_Panel_Star_Delta.pdf" download class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-lg transition">
+                                        <i class="fas fa-download"></i> Unduh
+                                    </a>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State Tabel -->
+                <div id="tableEmptyState" class="hidden text-center py-12 px-4">
+                    <i class="fas fa-search text-3xl text-slate-300 mb-2"></i>
+                    <p class="font-bold text-slate-700 text-sm">Tidak ada dokumen yang sesuai dengan filter pencarian Anda.</p>
+                    <button onclick="resetFilters()" class="mt-3 px-4 py-2 text-xs font-bold text-blue-800 bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+                        Reset Filter Pencarian
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DETAIL / DAFTAR ISI MODUL -->
+    <div id="detailModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 md:p-8 shadow-2xl border border-slate-100 fade-in">
+            <div class="flex justify-between items-start mb-3">
+                <span id="detailBadge" class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-full">Jurusan</span>
+                <button onclick="closeDetail()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+            </div>
+            <h3 id="detailTitle" class="text-xl font-extrabold text-slate-900 mb-4">Judul Buku / Modul</h3>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-6">
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Struktur Materi & Pokok Bahasan:</p>
+                <ul id="detailList" class="space-y-2.5 text-sm text-slate-700">
+                    <!-- Diisi dinamis oleh JS -->
+                </ul>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="closeDetail()" class="flex-1 py-3 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                    Tutup
+                </button>
+                <a href="#tabel-dokumen" onclick="closeDetail()" class="flex-1 py-3 text-xs font-bold text-center text-white bg-blue-800 hover:bg-blue-900 rounded-xl shadow transition">
+                    Ke Daftar Unduhan
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (Konsisten dengan index.html) -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center text-white font-bold overflow-hidden">
+                            <img src="../logo.jpg" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\'></i>';" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-xl font-extrabold text-white">SMK PGRI 20 Jakarta</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Excellence in Character & Competence. Mencetak lulusan siap kerja, berakhlak mulia, dan berdaya saing global.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Menu Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="../index.html#tentang" class="hover:text-amber-400 transition">Tentang</a></li>
+                        <li><a href="../index.html#akademik" class="hover:text-amber-400 transition">Akademik</a></li>
+                        <li><a href="../index.html#program" class="hover:text-amber-400 transition">Program</a></li>
+                        <li><a href="../index.html#alumni" class="hover:text-amber-400 transition">Alumni</a></li>
+                        <li><a href="../index.html#kontak" class="hover:text-amber-400 transition">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Portal E-Learning</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="../login_siswa.php" class="hover:text-amber-400 transition">Login Siswa</a></li>
+                        <li><a href="../login.php" class="hover:text-amber-400 transition">Login Guru / Administrator</a></li>
+                        <li><a href="pembelajaran.html" class="hover:text-amber-400 transition">Portal Pembelajaran</a></li>
+                        <li><a href="moduldanmateri.html" class="hover:text-amber-400 transition">Modul & Materi</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+                <p>&copy; 2026 SMK PGRI 20 Jakarta. Hak Cipta Dilindungi.</p>
+                <p class="mt-2 sm:mt-0">Sistem Informasi & E-Learning Sekolah</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FILTER & MODAL -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Filter Gabungan (Search + Jurusan + Fase) untuk Kartu Buku & Baris Tabel
+        function applyFilters() {
+            const keyword = document.getElementById('searchMateri').value.toLowerCase();
+            const jurusan = document.getElementById('filterJurusan').value;
+            const fase = document.getElementById('filterFase').value;
+
+            const cards = document.querySelectorAll('.materi-item');
+            const rows = document.querySelectorAll('.materi-row');
+            let visibleRows = 0;
+
+            cards.forEach(card => {
+                const matchJurusan = (jurusan === 'all' || card.dataset.jurusan === jurusan);
+                const matchFase = (fase === 'all' || card.dataset.fase === fase);
+                const matchText = card.innerText.toLowerCase().includes(keyword);
+
+                if (matchJurusan && matchFase && matchText) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            rows.forEach(row => {
+                const matchJurusan = (jurusan === 'all' || row.dataset.jurusan === jurusan);
+                const matchFase = (fase === 'all' || row.dataset.fase === fase);
+                const matchText = row.innerText.toLowerCase().includes(keyword);
+
+                if (matchJurusan && matchFase && matchText) {
+                    row.classList.remove('hidden');
+                    visibleRows++;
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('counterLabel').innerText = `Menampilkan ${visibleRows} Dokumen`;
+            const emptyState = document.getElementById('tableEmptyState');
+            if (visibleRows === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('searchMateri').value = '';
+            document.getElementById('filterJurusan').value = 'all';
+            document.getElementById('filterFase').value = 'all';
+            applyFilters();
+        }
+
+        // 3. Modal Daftar Isi Buku / Modul
+        function openDetail(title, badge, chapters) {
+            document.getElementById('detailTitle').innerText = title;
+            document.getElementById('detailBadge').innerText = badge;
+            const listEl = document.getElementById('detailList');
+            listEl.innerHTML = chapters.map(ch => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fas fa-check-circle text-blue-700 mt-1 text-xs"></i>
+                    <span>${ch}</span>
+                </li>
+            `).join('');
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetail() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>

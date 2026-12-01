@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Berita & Wawasan Resmi SMK PGRI 20 Jakarta. Informasi prestasi siswa, lomba kompetensi, dan wawasan akademik.">
+    <title>Berita & Wawasan - SMK PGRI 20 Jakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/6281932197023" target="_blank" title="Hubungi Admin PPDB via WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-xl flex items-center justify-center text-3xl transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- NAVBAR (Selaras dengan index.html) -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Nama Sekolah -->
+                <a href="../index.html" class="flex items-center space-x-3">
+                    <div class="w-11 h-11 bg-blue-800 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md overflow-hidden">
+                        <img src="../logo.jpg" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\'></i>';">
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-blue-950 leading-tight">SMK PGRI 20</span>
+                        <span class="block text-xs font-semibold text-amber-600 tracking-wider uppercase">Jakarta</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 font-semibold text-sm text-slate-600">
+                    <a href="../index.html#tentang" class="hover:text-blue-700 transition">Tentang</a>
+                    
+                    <div class="relative group py-6">
+                        <a href="../index.html#akademik" class="text-blue-700 transition flex items-center gap-1">
+                            Akademik <i class="fas fa-chevron-down text-xs"></i>
+                        </a>
+                        <div class="absolute left-0 mt-4 w-56 bg-white rounded-xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
+                            <a href="../index.html#akademik" class="block px-4 py-3 text-sm hover:bg-blue-50 hover:text-blue-700 border-b border-slate-50">Kurikulum Merdeka</a>
+                            <a href="pembelajaran.html" class="block px-4 py-3 text-sm hover:bg-blue-50 hover:text-blue-700 border-b border-slate-50">Portal Pembelajaran</a>
+                            <a href="moduldanmateri.html" class="block px-4 py-3 text-sm hover:bg-blue-50 hover:text-blue-700 border-b border-slate-50">Modul & Materi</a>
+                            <a href="artikel1.html" class="block px-4 py-3 text-sm bg-blue-50 text-blue-700 font-bold">Berita & Wawasan</a>
+                        </div>
+                    </div>
+
+                    <a href="../index.html#program" class="hover:text-blue-700 transition">Program</a>
+                    <a href="../index.html#alumni" class="hover:text-blue-700 transition">Alumni</a>
+                    <a href="../index.html#kontak" class="hover:text-blue-700 transition">Kontak</a>
+                </nav>
+
+                <!-- Tombol Portal Login -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="../login_siswa.php" class="px-4 py-2 text-sm font-semibold text-blue-800 border border-blue-800 rounded-lg hover:bg-blue-50 transition">
+                        Login Siswa
+                    </a>
+                    <a href="../login.php" class="px-4 py-2 text-sm font-semibold text-white bg-blue-800 rounded-lg hover:bg-blue-900 shadow-sm transition">
+                        Portal Guru
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-700 focus:outline-none p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="../index.html#tentang" class="block py-2 font-semibold text-slate-700">Tentang</a>
+            <a href="../index.html#akademik" class="block py-2 font-semibold text-slate-700">Akademik</a>
+            <a href="pembelajaran.html" class="block py-1.5 pl-4 text-sm text-slate-500">- Portal Pembelajaran</a>
+            <a href="moduldanmateri.html" class="block py-1.5 pl-4 text-sm text-slate-500">- Modul & Materi</a>
+            <a href="artikel1.html" class="block py-1.5 pl-4 text-sm font-bold text-blue-700">- Berita & Wawasan</a>
+            <a href="../index.html#program" class="block py-2 font-semibold text-slate-700">Program & Fasilitas</a>
+            <a href="../index.html#alumni" class="block py-2 font-semibold text-slate-700">Alumni</a>
+            <a href="../index.html#kontak" class="block py-2 font-semibold text-slate-700">Kontak</a>
+            <div class="pt-3 flex gap-2">
+                <a href="../login_siswa.php" class="flex-1 text-center py-2 text-sm font-semibold text-blue-800 border border-blue-800 rounded-lg">Login Siswa</a>
+                <a href="../login.php" class="flex-1 text-center py-2 text-sm font-semibold text-white bg-blue-800 rounded-lg">Portal Guru</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO HEADER HALAMAN BERITA -->
+    <section class="bg-blue-950 text-white py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-900/90 to-blue-950"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex items-center gap-2 text-xs text-blue-300 font-semibold mb-3">
+                <a href="../index.html" class="hover:text-amber-400 transition">Beranda</a>
+                <i class="fas fa-chevron-right text-[10px]"></i>
+                <span class="text-amber-400">Berita & Wawasan</span>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-3">
+                Berita & <span class="text-amber-400">Wawasan Sekolah</span>
+            </h1>
+            <p class="text-blue-100 max-w-2xl text-sm md:text-base">
+                Informasi terbaru seputar prestasi siswa, Lomba Kompetensi Siswa (LKS), kegiatan praktik industri, dan wawasan pendidikan vokasi di SMK PGRI 20 Jakarta.
+            </p>
+        </div>
+    </section>
+
+    <!-- KONTEN UTAMA -->
+    <main class="py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- VIEW 1: DAFTAR ARTIKEL & FILTER -->
+            <div id="list-view">
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+                    <div class="flex flex-wrap gap-2" id="category-filters">
+                        <button onclick="filterCategory('Semua')" data-cat="Semua" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition bg-blue-800 text-white shadow-sm">Semua</button>
+                        <button onclick="filterCategory('Prestasi Otomotif')" data-cat="Prestasi Otomotif" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-800">Prestasi Otomotif</button>
+                        <button onclick="filterCategory('Lomba Kompetensi Siswa')" data-cat="Lomba Kompetensi Siswa" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-800">Lomba Kompetensi Siswa</button>
+                        <button onclick="filterCategory('Kompetisi Kejuruan')" data-cat="Kompetisi Kejuruan" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-800">Kompetisi Kejuruan</button>
+                        <button onclick="filterCategory('Wawasan Akademik')" data-cat="Wawasan Akademik" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-800">Wawasan Akademik</button>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Berita & Wawasan -->
+                <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+
+            <!-- VIEW 2: DETAIL ARTIKEL -->
+            <div id="detail-view" class="hidden max-w-4xl mx-auto">
+                <button onclick="showList()" class="inline-flex items-center gap-2 text-sm font-bold text-blue-800 hover:text-blue-950 mb-6">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Daftar Berita & Wawasan
+                </button>
+
+                <article id="article-detail-container" class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                </article>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER (Selaras dengan index.html) -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center text-white font-bold overflow-hidden">
+                            <img src="../logo.jpg" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\'></i>';" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-xl font-extrabold text-white">SMK PGRI 20 Jakarta</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Excellence in Character & Competence. Mencetak lulusan siap kerja, berakhlak mulia, dan berdaya saing global.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Menu Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="../index.html#tentang" class="hover:text-amber-400 transition">Tentang</a></li>
+                        <li><a href="../index.html#akademik" class="hover:text-amber-400 transition">Akademik</a></li>
+                        <li><a href="../index.html#program" class="hover:text-amber-400 transition">Program</a></li>
+                        <li><a href="../index.html#alumni" class="hover:text-amber-400 transition">Alumni</a></li>
+                        <li><a href="../index.html#kontak" class="hover:text-amber-400 transition">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Portal E-Learning</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="../login_siswa.php" class="hover:text-amber-400 transition">Login Siswa</a></li>
+                        <li><a href="../login.php" class="hover:text-amber-400 transition">Login Guru / Administrator</a></li>
+                        <li><a href="pembelajaran.html" class="hover:text-amber-400 transition">Portal Pembelajaran</a></li>
+                        <li><a href="moduldanmateri.html" class="hover:text-amber-400 transition">Modul & Materi</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+                <p>&copy; 2026 SMK PGRI 20 Jakarta. Hak Cipta Dilindungi.</p>
+                <p class="mt-2 sm:mt-0">Sistem Informasi & E-Learning Sekolah</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Berita & Wawasan
+        const daftarBerita = [
+            {
+                id: 1,
+                kategori: 'Prestasi Otomotif',
+                tanggal: '12 Okt 2023',
+                penulis: 'Admin SMK PGRI 20',
+                judul: 'Prestasi Emas di Kompetisi Suzuki R4',
+                ringkasan: 'Siswa SMK PGRI 20 Jakarta kembali menorehkan prestasi gemilang dalam bidang inovasi teknologi otomotif pada ajang kompetisi tingkat regional.',
+                isi: 'Tim kompetensi keahlian Teknik Kendaraan Ringan Otomotif (TKRO) SMK PGRI 20 Jakarta berhasil meraih medali emas dalam ajang Kompetisi Suzuki R4. Prestasi ini membuktikan kesiapan peserta didik dalam menguasai teknologi diagnostik dan perawatan kendaraan modern sesuai standar industri.',
+                gambar: 'https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 2,
+                kategori: 'Lomba Kompetensi Siswa',
+                tanggal: '05 Okt 2023',
+                penulis: 'Admin SMK PGRI 20',
+                judul: 'Juara 1 LKS Jakarta Timur II',
+                ringkasan: 'Meraih peringkat pertama pada bidang lomba Automobile Technology tingkat wilayah Jakarta Timur II.',
+                isi: 'Dalam ajang bergengsi Lomba Kompetensi Siswa (LKS) tingkat Kota Administrasi Jakarta Timur II, perwakilan siswa SMK PGRI 20 Jakarta sukses menyabet gelar Juara 1 pada bidang lomba Automobile Technology setelah menyisihkan puluhan peserta dari berbagai SMK unggulan.',
+                gambar: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 3,
+                kategori: 'Kompetisi Kejuruan',
+                tanggal: '28 Sep 2023',
+                penulis: 'Admin SMK PGRI 20',
+                judul: 'Harapan 2 Tekiro Mekanik Competition',
+                ringkasan: 'Menunjukkan ketangkasan diagnostik dan perawatan kendaraan di ajang kompetisi mekanik tingkat regional.',
+                isi: 'Siswa-siswi jurusan TKR SMK PGRI 20 Jakarta berhasil meraih gelar Juara Harapan 2 dalam ajang Tekiro Mechanic Competition. Kompetisi ini menguji kecepatan, ketepatan prosedur K3, serta ketelitian dalam melakukan troubleshooting sistem kelistrikan dan mesin kendaraan.',
+                gambar: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 4,
+                kategori: 'Wawasan Akademik',
+                tanggal: '15 Sep 2023',
+                penulis: 'Kurikulum & Hubin',
+                judul: 'Penyelarasan Kurikulum Merdeka Bersama Mitra Industri',
+                ringkasan: 'Penguatan pembelajaran berbasis Project-Based Learning (PBL) untuk kompetensi keahlian TKR, TKJ, dan TITL.',
+                isi: 'SMK PGRI 20 Jakarta terus memperkuat sinergi dengan Dunia Usaha dan Dunia Industri (DUDI) melalui penyelarasan Kurikulum Merdeka, persiapan Praktik Kerja Industri (PKL), serta uji sertifikasi kompetensi resmi dari BNSP bagi seluruh siswa tingkat akhir.',
+                gambar: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Render Daftar Berita
+        function renderArticles(kategori = 'Semua') {
+            const grid = document.getElementById('articles-grid');
+            const filtered = kategori === 'Semua'
+                ? daftarBerita
+                : daftarBerita.filter(item => item.kategori === kategori);
+
+            grid.innerHTML = filtered.map(berita => `
+                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+                    <button onclick="openArticle(${berita.id})" class="block overflow-hidden h-52 text-left w-full">
+                        <img src="${berita.gambar}" alt="${berita.judul}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    </button>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs mb-2">
+                            <span class="font-bold text-blue-700">${berita.kategori}</span>
+                            <span class="text-slate-400">${berita.tanggal}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2 leading-snug">
+                            <button onclick="openArticle(${berita.id})" class="hover:text-blue-800 transition text-left">
+                                ${berita.judul}
+                            </button>
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+                            ${berita.ringkasan}
+                        </p>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">${berita.penulis}</span>
+                            <button onclick="openArticle(${berita.id})" class="text-xs font-bold text-blue-800 hover:text-amber-600 inline-flex items-center gap-1 transition">
+                                Baca Selengkapnya <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Filter Kategori
+        function filterCategory(kategori) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === kategori) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition bg-blue-800 text-white shadow-sm';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-800';
+                }
+            });
+            renderArticles(kategori);
+        }
+
+        // Buka Detail Artikel
+        function openArticle(id) {
+            const berita = daftarBerita.find(b => b.id === id);
+            if (!berita) return;
+
+            const detailContainer = document.getElementById('article-detail-container');
+            detailContainer.innerHTML = `
+                <img src="${berita.gambar}" alt="${berita.judul}" class="w-full h-72 md:h-96 object-cover">
+                <div class="p-8 md:p-12">
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-4">
+                        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800">${berita.kategori}</span>
+                        <span class="text-slate-500"><i class="far fa-calendar-alt mr-1"></i> ${berita.tanggal}</span>
+                        <span class="text-slate-500"><i class="far fa-user mr-1"></i> ${berita.penulis}</span>
+                    </div>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
+                        ${berita.judul}
+                    </h2>
+                    <div class="space-y-4 text-slate-700 leading-relaxed text-base">
+                        <p class="font-semibold text-slate-900">${berita.ringkasan}</p>
+                        <p>${berita.isi}</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('list-view').classList.add('hidden');
+            document.getElementById('detail-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Kembali ke Daftar Berita
+        function showList() {
+            document.getElementById('detail-view').classList.add('hidden');
+            document.getElementById('list-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Inisialisasi awal
+        renderArticles('Semua');
+    </script>
+</body>
+</html>
